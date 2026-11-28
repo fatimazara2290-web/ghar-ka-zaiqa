@@ -1,0 +1,154 @@
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#34251f">
+<title>Ghar Ka Zaiqa | Homemade Happiness</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+:root{--ink:#34251f;--brown:#704832;--caramel:#bd784b;--cream:#fffaf4;--pink:#f6e9df;--muted:#83736a;--white:#fff;--green:#315b43}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.topline{background:var(--ink);color:#fff;text-align:center;padding:9px 12px;font-size:12px;letter-spacing:.5px}
+header{height:78px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #34251f0c}
+.brand{font:800 26px 'Playfair Display',serif;color:var(--ink);white-space:nowrap}.brand span{color:var(--caramel)}
+nav{display:flex;gap:27px}nav a{font-size:13px;font-weight:700;color:#62534a}nav a:hover{color:var(--caramel)}
+.cart{border:0;background:var(--ink);color:white;padding:12px 17px;border-radius:30px;font-weight:700}
+.hero{min-height:570px;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:65px 8%;gap:45px;background:linear-gradient(115deg,#fffaf4 0%,#fffaf4 47%,#f3e2d3 100%)}
+.eyebrow{color:var(--caramel);font-size:11px;letter-spacing:2.5px;font-weight:800;text-transform:uppercase}
+.hero h1{font:800 clamp(42px,5.5vw,68px)/1.08 'Playfair Display',serif;margin:18px 0;color:var(--ink)}
+.hero h1 em{color:var(--caramel);font-style:normal}
+.hero p{font-size:16px;line-height:1.9;color:#75665d;max-width:480px}
+.cta{display:inline-block;margin-top:25px;background:var(--brown);color:#fff;padding:14px 24px;border-radius:5px;font-size:13px;font-weight:700;border:0}
+.cta:hover{background:var(--caramel)}
+.hero-photo{height:420px;border-radius:48% 48% 12px 12px;overflow:hidden;box-shadow:18px 20px 0 #e8cbb5}
+.hero-photo img{width:100%;height:100%;object-fit:cover}
+.section{padding:76px 7%}
+.heading{text-align:center;margin:0 auto 38px}.heading h2{font:700 clamp(30px,4vw,42px) 'Playfair Display',serif;margin:9px 0;color:var(--ink)}.heading p{font-size:14px;color:var(--muted)}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-8px 0 30px}
+.filter{border:1px solid #e5d5c8;background:#fff;color:var(--brown);padding:9px 17px;border-radius:30px;font-size:12px;font-weight:700}
+.filter.active,.filter:hover{background:var(--brown);color:white;border-color:var(--brown)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.card{background:white;border-radius:12px;overflow:hidden;box-shadow:0 8px 28px #34251f0b;transition:.25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 14px 32px #34251f16}
+.photo{height:235px;position:relative;background:#f1e5da;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .photo img{transform:scale(1.04)}
+.photo .fallback{display:none;width:100%;height:100%;align-items:center;justify-content:center;font-size:70px}
+.tag{position:absolute;top:13px;left:13px;background:#fffdf8eF;color:var(--brown);font-size:10px;font-weight:800;letter-spacing:1px;padding:7px 10px;border-radius:20px}
+.info{padding:18px}.info h3{font:700 20px 'Playfair Display',serif}.info p{font-size:12px;color:var(--muted);line-height:1.6;margin:7px 0 13px;min-height:38px}
+.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-size:17px;color:var(--caramel);font-weight:800}.add{border:0;background:var(--ink);color:#fff;padding:10px 13px;border-radius:5px;font-size:11px;font-weight:800}.add:hover{background:var(--caramel)}
+.promise{background:var(--pink);padding:55px 7%;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;text-align:center}
+.promise b{display:block;font:700 19px 'Playfair Display',serif;margin:10px 0 5px}.promise p{font-size:12px;color:var(--muted);line-height:1.6}.promise .symbol{font-size:29px}
+.about{padding:78px 8%;text-align:center;background:#382820;color:#fff}.about h2{font:700 38px 'Playfair Display',serif;margin:12px 0 17px}.about p{max-width:670px;margin:auto;color:#eadbd1;line-height:1.9;font-size:14px}
+footer{background:#261b16;color:#fff;text-align:center;padding:30px 15px}footer p{font-size:12px;color:#d5c4b8;margin-top:7px}
+.wa{position:fixed;right:18px;bottom:18px;background:#1fae59;color:white;padding:14px 18px;border-radius:40px;font-size:13px;font-weight:800;z-index:30;box-shadow:0 6px 20px #0002}
+.notice{font-size:11px;color:var(--muted);text-align:center;margin-top:25px}
+@media(max-width:850px){header{padding:0 4%}nav{gap:14px}.hero{padding:50px 6%;gap:25px}.hero-photo{height:350px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:210px}}
+@media(max-width:560px){.topline{font-size:10px}header{height:auto;min-height:68px;flex-wrap:wrap;padding:12px 4%;gap:10px}.brand{font-size:21px}nav{order:3;width:100%;justify-content:center;padding:5px 0 2px;gap:24px}nav a{font-size:12px}.cart{font-size:11px;padding:10px 12px}.hero{grid-template-columns:1fr;padding:46px 7% 55px;gap:30px}.hero h1{font-size:46px}.hero p{font-size:14px}.hero-photo{height:290px;grid-row:1;border-radius:42% 42% 10px 10px}.section{padding:58px 5%}.grid{gap:12px}.photo{height:145px}.info{padding:12px}.info h3{font-size:16px}.info p{font-size:11px;min-height:52px}.price{font-size:14px}.add{padding:9px 8px;font-size:10px}.tag{font-size:8px;padding:6px 8px}.promise{padding:38px 5%;gap:12px}.promise b{font-size:15px}.promise p{font-size:10px}.promise .symbol{font-size:24px}.about{padding:58px 7%}.about h2{font-size:30px}.wa{right:12px;bottom:12px;padding:12px 14px}}
+</style>
+</head>
+<body>
+<div class="topline">FRESHLY PREPARED • HOMEMADE WITH LOVE • MADE TO MAKE YOU SMILE</div>
+<header>
+  <a class="brand" href="#home">Ghar Ka <span>Zaiqa.</span></a>
+  <nav><a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Story</a></nav>
+  <button class="cart" onclick="checkout()">🛒 Cart <span id="count">0</span></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A little taste of home</div>
+    <h1>Homemade joy,<br><em>in every bite.</em></h1>
+    <p>From celebration cakes and fudgy brownies to delicious frozen favourites, discover lovingly prepared treats for your family and special moments.</p>
+    <a class="cta" href="#menu">EXPLORE OUR MENU&nbsp; →</a>
+  </div>
+  <div class="hero-photo">
+    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85" alt="Beautiful decorated celebration cake">
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <div class="heading"><div class="eyebrow">Made fresh, made with love</div><h2>Our Delicious Menu</h2><p>Choose your favourites and order directly on WhatsApp.</p></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-filter="All">All Items</button>
+    <button class="filter" data-filter="Cakes">Cakes</button>
+    <button class="filter" data-filter="Desserts">Brownies & Cupcakes</button>
+    <button class="filter" data-filter="Frozen">Frozen Food</button>
+  </div>
+  <div class="grid" id="products"></div>
+  <p class="notice">Prices shown are sample prices in PKR. Please update them to your actual selling prices before publishing.</p>
+</section>
+
+<section class="promise">
+  <div><div class="symbol">🏡</div><b>Homemade Goodness</b><p>Prepared with care for that comforting homemade taste.</p></div>
+  <div><div class="symbol">❤️</div><b>Made with Love</b><p>Thoughtful treats for everyday cravings and celebrations.</p></div>
+  <div><div class="symbol">✨</div><b>Fresh & Delicious</b><p>Made to bring a little happiness to your table.</p></div>
+</section>
+
+<section class="about" id="about">
+  <div class="eyebrow">Welcome to our kitchen</div>
+  <h2>Food tastes better<br>when it's made with love.</h2>
+  <p>At Ghar Ka Zaiqa, every treat is inspired by the warmth of home. Whether you're planning a birthday, sharing tea-time snacks or stocking your freezer, we're here to make it delicious.</p>
+  <a class="cta" href="#menu">FIND YOUR FAVOURITE</a>
+</section>
+</main>
+<footer><div class="brand" style="color:#fff">Ghar Ka <span>Zaiqa.</span></div><p>Homemade with love ❤️</p><p>© 2026 Ghar Ka Zaiqa. All rights reserved.</p></footer>
+<a class="wa" href="#" onclick="whatsappOrder(event)">WhatsApp Order 💬</a>
+
+<script>
+// Edit product names, prices and image links in this list.
+// Prices are examples in Pakistani Rupees (PKR).
+const products = [
+ {name:"Chocolate Celebration Cake",category:"Cakes",price:2500,unit:"1 pound",desc:"Rich chocolate layers with smooth frosting.",emoji:"🎂",image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85"},
+ {name:"Vanilla Cream Cake",category:"Cakes",price:2200,unit:"1 pound",desc:"Soft vanilla sponge with creamy icing.",emoji:"🍰",image:"https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=800&q=85"},
+ {name:"Strawberry Cake",category:"Cakes",price:2600,unit:"1 pound",desc:"A pretty cake with strawberry-inspired flavour.",emoji:"🍓",image:"https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=85"},
+ {name:"Fudgy Chocolate Brownies",category:"Desserts",price:900,unit:"Box of 6",desc:"Chocolatey, soft-centred tea-time treats.",emoji:"🍫",image:"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=85"},
+ {name:"Vanilla Cupcakes",category:"Desserts",price:750,unit:"Box of 6",desc:"Fluffy cupcakes topped with buttercream.",emoji:"🧁",image:"https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=85"},
+ {name:"Chocolate Cupcakes",category:"Desserts",price:850,unit:"Box of 6",desc:"Chocolate cupcakes with a creamy swirl.",emoji:"🧁",image:"https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=85"},
+ {name:"Shami Kebabs",category:"Frozen",price:900,unit:"Pack of 12",desc:"Homemade kebabs, ready to cook.",emoji:"🍢",image:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=85"},
+ {name:"Chicken Samosas",category:"Frozen",price:700,unit:"Pack of 12",desc:"Crispy pastry with a savoury filling.",emoji:"🥟",image:"https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=85"},
+ {name:"Chicken Spring Rolls",category:"Frozen",price:800,unit:"Pack of 10",desc:"Crispy rolls packed with tasty filling.",emoji:"🥢",image:"https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85"},
+ {name:"Chicken Nuggets",category:"Frozen",price:950,unit:"Pack of 500g",desc:"Family-friendly nuggets, ready to fry or air-fry.",emoji:"🍗",image:"https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=800&q=85"},
+ {name:"Homemade Pizza",category:"Frozen",price:1200,unit:"Regular",desc:"A delicious pizza for an easy treat.",emoji:"🍕",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=85"}
+];
+
+// Replace with your WhatsApp number: Pakistan format, e.g. 923001234567 (no +).
+const WHATSAPP_NUMBER = "923XXXXXXXXX";
+let cart = [];
+
+function render(filter="All"){
+ const list = filter==="All" ? products : products.filter(p=>p.category===filter);
+ document.getElementById("products").innerHTML = list.map(p=>{
+  const index=products.indexOf(p);
+  return `<article class="card">
+   <div class="photo"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="fallback">${p.emoji}</div><span class="tag">${p.category}</span></div>
+   <div class="info"><h3>${p.name}</h3><p>${p.desc}<br><strong>${p.unit}</strong></p>
+   <div class="bottom"><span class="price">Rs. ${p.price.toLocaleString("en-PK")}</span><button class="add" onclick="addToCart(${index})">ADD TO CART +</button></div></div>
+  </article>`;
+ }).join("");
+}
+document.getElementById("filters").addEventListener("click",e=>{
+ const btn=e.target.closest("button[data-filter]");if(!btn)return;
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");render(btn.dataset.filter);
+});
+function addToCart(i){cart.push(products[i]);document.getElementById("count").textContent=cart.length;alert(products[i].name+" added to your cart! ❤️")}
+function orderMessage(){
+ if(!cart.length)return "Assalamualaikum! I would like to ask about Ghar Ka Zaiqa products.";
+ let grouped={};cart.forEach(p=>grouped[p.name]=(grouped[p.name]||0)+1);
+ let total=0,msg="Assalamualaikum! I would like to order from Ghar Ka Zaiqa:\n\n";
+ Object.entries(grouped).forEach(([name,qty])=>{let p=products.find(x=>x.name===name);total+=p.price*qty;msg+=`${name} x ${qty} (${p.unit}) = Rs. ${p.price*qty}\n`});
+ return msg+`\nTotal: Rs. ${total}\nPlease confirm my order. Thank you!`;
+}
+function whatsappOrder(e){
+ if(e)e.preventDefault();
+ if(WHATSAPP_NUMBER.includes("X")){alert("Please add your WhatsApp number in the code before taking orders.");return}
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(orderMessage()),"_blank");
